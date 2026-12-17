@@ -24,20 +24,20 @@ export const Hero: React.FC<HeroProps> = ({ onViewProjects, onScrollToAbout }) =
     <section
       ref={heroRef}
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24"
+      className="relative flex min-h-screen items-center overflow-hidden pt-20 pb-8 sm:pt-24 sm:pb-10"
     >
       {/* Interactive WebGL pond water refraction on Hero background only */}
       <HeroWaterRipple enabled={ENABLE_WATER_RIPPLE} containerRef={heroRef} />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-6 inline-flex flex-wrap items-center gap-3 border border-[#3D0C16] bg-[#110C0E]/90 px-3.5 py-1.5"
+              className="mb-4 inline-flex flex-wrap items-center gap-3 border border-[#3D0C16] bg-[#110C0E]/90 px-3.5 py-1.5"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#C45B6E]" />
               <span className="font-mono text-[11px] tracking-[0.2em] text-[#D6CCC2] uppercase">
@@ -45,7 +45,7 @@ export const Hero: React.FC<HeroProps> = ({ onViewProjects, onScrollToAbout }) =
               </span>
             </motion.div>
 
-            <h1 className="font-display text-[2.85rem] leading-[1.12] font-medium tracking-[-0.02em] text-[#F5EFE6] sm:text-6xl lg:text-[4.35rem] xl:text-[4.85rem]">
+            <h1 className="font-display text-[2.6rem] leading-[1.08] font-medium tracking-[-0.02em] text-[#F5EFE6] sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem]">
               <SplitHeadline
                 as="span"
                 inView={false}
@@ -70,7 +70,7 @@ export const Hero: React.FC<HeroProps> = ({ onViewProjects, onScrollToAbout }) =
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-xl text-base leading-relaxed text-[#9A8F92] sm:text-lg"
+              className="mt-4 max-w-xl text-sm leading-relaxed text-[#9A8F92] sm:text-base"
             >
               {PROFILE.heroIntro}
             </motion.p>
@@ -80,12 +80,12 @@ export const Hero: React.FC<HeroProps> = ({ onViewProjects, onScrollToAbout }) =
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex flex-wrap items-center gap-4"
+              className="mt-6 flex flex-wrap items-center gap-3.5"
             >
               <MagneticButton
                 onClick={onViewProjects}
                 cursorLabel="EXPLORE"
-                className="group inline-flex items-center gap-3 border border-[#9E2A3F] bg-[#6A1627] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#F5EFE6] uppercase transition-all duration-300 hover:border-[#C45B6E] hover:bg-[#821C30]"
+                className="group inline-flex items-center gap-3 border border-[#9E2A3F] bg-[#6A1627] px-6 py-3 text-xs font-semibold tracking-[0.18em] text-[#F5EFE6] uppercase transition-all duration-300 hover:border-[#C45B6E] hover:bg-[#821C30]"
               >
                 <span>View Projects</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -95,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ onViewProjects, onScrollToAbout }) =
                 href={PROFILE.resumeUrl}
                 download="Anshika_Pandey_Resume.pdf"
                 cursorLabel="PDF"
-                className="group inline-flex items-center gap-3 border border-[#3D0C16] bg-[#110C0E] px-6 py-3.5 text-xs font-medium tracking-[0.18em] text-[#D6CCC2] uppercase transition-all duration-300 hover:border-[#9E2A3F] hover:text-[#F5EFE6]"
+                className="group inline-flex items-center gap-3 border border-[#3D0C16] bg-[#110C0E] px-5 py-3 text-xs font-medium tracking-[0.18em] text-[#D6CCC2] uppercase transition-all duration-300 hover:border-[#9E2A3F] hover:text-[#F5EFE6]"
               >
                 <Download className="h-4 w-4 text-[#C45B6E] transition-transform duration-300 group-hover:-translate-y-0.5" />
                 <span>Download Resume</span>
@@ -107,7 +107,7 @@ export const Hero: React.FC<HeroProps> = ({ onViewProjects, onScrollToAbout }) =
               initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.72 }}
-              className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#24161A] pt-6 text-xs text-[#9A8F92]"
+              className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-[#24161A] pt-4 text-xs text-[#9A8F92]"
             >
               <div className="flex items-center gap-2 font-mono tracking-wider">
                 <MapPin className="h-3.5 w-3.5 text-[#C45B6E]" />
@@ -138,7 +138,7 @@ export const Hero: React.FC<HeroProps> = ({ onViewProjects, onScrollToAbout }) =
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.8 }}
-          className="mt-14 hidden items-center justify-between border-t border-[#1D1215] pt-5 sm:flex"
+          className="mt-7 hidden items-center justify-between border-t border-[#1D1215] pt-4 sm:flex"
         >
           <span className="font-mono text-[10px] tracking-[0.24em] text-[#5E5356] uppercase">
             00 / Portfolio Edition

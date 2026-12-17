@@ -6,7 +6,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { useCursor } from '../../context/CursorContext';
 
 export const Experience: React.FC = () => {
-  const [expandedId, setExpandedId] = useState<string>(EXPERIENCES[0].id);
+  const [expandedId, setExpandedId] = useState<string>('');
   const { setCursor, resetCursor, prefersReducedMotion } = useCursor();
 
   const toggleItem = (id: string) => {

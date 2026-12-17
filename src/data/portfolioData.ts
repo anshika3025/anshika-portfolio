@@ -63,19 +63,31 @@ export const PROFILE = {
   },
 };
 
-export const ABOUT_FACTS = [
+export interface AboutFact {
+  value: string;
+  odometer?: {
+    target: number;
+    suffix: string;
+  };
+  label: string;
+  detail: string;
+}
+
+export const ABOUT_FACTS: AboutFact[] = [
   {
     value: '2.5+ Yrs',
     label: 'Production Mobile Engineering',
     detail: 'End-to-end delivery across Android & iOS',
   },
   {
-    value: '10K Users',
+    value: '10000+ Users',
+    odometer: { target: 10000, suffix: '+ Users' },
     label: 'BondsPe V2 Live Scale',
     detail: 'Rebuilt screen by screen from scratch',
   },
   {
-    value: '7+ Apps',
+    value: '8+ Apps',
+    odometer: { target: 8, suffix: '+ Apps' },
     label: 'Managed & Deployed',
     detail: 'Including 4 built from ground zero at PCS',
   },

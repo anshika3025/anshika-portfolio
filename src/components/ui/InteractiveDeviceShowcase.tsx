@@ -99,13 +99,13 @@ export const InteractiveDeviceShowcase: React.FC = () => {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setCursor('label', 'INSPECT')}
       onMouseLeave={handleMouseLeave}
-      className="relative mx-auto w-full max-w-[440px] select-none"
+      className="relative mx-auto w-full max-w-[410px] select-none"
       style={{ perspective: 1200 }}
     >
       {/* Subtle architectural frame lines */}
       <div
         aria-hidden="true"
-        className="blueprint-grid pointer-events-none absolute -inset-6 border border-[#3D0C16]/45 opacity-70"
+        className="blueprint-grid pointer-events-none absolute -inset-4 border border-[#3D0C16]/45 opacity-70"
       />
       <div
         aria-hidden="true"
@@ -118,10 +118,10 @@ export const InteractiveDeviceShowcase: React.FC = () => {
 
       <motion.div
         style={prefersReducedMotion ? undefined : { rotateX, rotateY }}
-        className="relative border border-[#6A1627]/50 bg-[#0D090B]/95 p-4 shadow-[0_30px_90px_-20px_rgba(61,12,22,0.55)] backdrop-blur-sm sm:p-5"
+        className="relative border border-[#6A1627]/50 bg-[#0D090B]/95 p-3.5 shadow-[0_30px_90px_-20px_rgba(61,12,22,0.55)] backdrop-blur-sm sm:p-4"
       >
         {/* Top Interactive Mode Switcher */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#2B151B] pb-3">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#2B151B] pb-2.5">
           <div className="flex items-center gap-2">
             <Smartphone className="h-3.5 w-3.5 text-[#C45B6E]" />
             <span className="font-mono text-[10px] tracking-[0.2em] text-[#D6CCC2] uppercase">
@@ -132,7 +132,7 @@ export const InteractiveDeviceShowcase: React.FC = () => {
         </div>
 
         {/* Layer tabs */}
-        <div className="mb-4 grid grid-cols-3 gap-1.5" role="tablist" aria-label="Architecture layers">
+        <div className="mb-3 grid grid-cols-3 gap-1.5" role="tablist" aria-label="Architecture layers">
           {ARCH_LAYERS.map((layer, idx) => {
             const active = idx === activeIdx;
             return (
@@ -142,7 +142,7 @@ export const InteractiveDeviceShowcase: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveIdx(idx)}
-                className={`relative px-2 py-2 text-left font-mono text-[10px] tracking-[0.06em] transition-colors ${
+                className={`relative px-2 py-1.5 text-left font-mono text-[10px] tracking-[0.06em] transition-colors ${
                   active ? 'text-[#F5EFE6]' : 'text-[#9A8F92] hover:text-[#D6CCC2]'
                 }`}
               >
@@ -160,9 +160,9 @@ export const InteractiveDeviceShowcase: React.FC = () => {
         </div>
 
         {/* Inner Mobile Device Mockup Frame */}
-        <div className="relative overflow-hidden border border-[#3D0C16]/70 bg-gradient-to-b from-[#160D11] via-[#10090C] to-[#090607] p-5">
+        <div className="relative overflow-hidden border border-[#3D0C16]/70 bg-gradient-to-b from-[#160D11] via-[#10090C] to-[#090607] p-4">
           {/* Device notch & status bar */}
-          <div className="mb-5 flex items-center justify-between">
+          <div className="mb-3.5 flex items-center justify-between">
             <span className="font-mono text-[10px] text-[#9A8F92]">RN 0.7x · TS</span>
             <div className="h-3.5 w-20 rounded-full border border-[#3D0C16] bg-[#080607]" />
             <div className="flex items-center gap-1.5">
@@ -178,16 +178,16 @@ export const InteractiveDeviceShowcase: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-4"
+              className="space-y-3"
             >
               <div>
-                <div className="mb-1.5 flex items-center gap-2">
+                <div className="mb-1 flex items-center gap-2">
                   {current.icon}
                   <span className="font-mono text-[10px] tracking-[0.18em] text-[#C45B6E]">
                     {current.tag}
                   </span>
                 </div>
-                <h3 className="font-display text-2xl font-medium text-[#F5EFE6]">
+                <h3 className="font-display text-xl font-medium text-[#F5EFE6] sm:text-2xl">
                   {current.title}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#9A8F92]">
@@ -195,11 +195,11 @@ export const InteractiveDeviceShowcase: React.FC = () => {
                 </p>
               </div>
 
-              <div className="space-y-2.5 pt-1">
+              <div className="space-y-2 pt-0.5">
                 {current.nodes.map((node, i) => (
                   <div
                     key={node.label}
-                    className="group flex items-start justify-between gap-3 border border-[#2B151B] bg-[#0B0709]/90 px-3.5 py-2.5 transition-colors hover:border-[#9E2A3F]/60"
+                    className="group flex items-start justify-between gap-3 border border-[#2B151B] bg-[#0B0709]/90 px-3 py-2 transition-colors hover:border-[#9E2A3F]/60"
                   >
                     <div>
                       <div className="font-mono text-[11px] font-medium text-[#F5EFE6]">
@@ -212,7 +212,7 @@ export const InteractiveDeviceShowcase: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex items-center justify-between border-t border-[#2B151B] pt-3">
+              <div className="flex items-center justify-between border-t border-[#2B151B] pt-2.5">
                 <span className="font-mono text-[10px] tracking-wider text-[#D6CCC2]">
                   {current.footerNote}
                 </span>
@@ -223,7 +223,7 @@ export const InteractiveDeviceShowcase: React.FC = () => {
         </div>
 
         {/* Honest studio footnote */}
-        <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#9A8F92]">
+        <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-[#9A8F92]">
           <span>Click tabs above to inspect layers</span>
           <span className="text-[#C45B6E]">Interactive Spec</span>
         </div>

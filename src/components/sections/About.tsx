@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ABOUT_FACTS, PROFILE } from '../../data/portfolioData';
 import { SectionHeader } from '../ui/SectionHeader';
 import { MaskedReveal } from '../ui/MaskedReveal';
+import { OdometerNumber } from '../ui/OdometerNumber';
 import { useCursor } from '../../context/CursorContext';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -133,7 +134,15 @@ export const About: React.FC = () => {
                       0{idx + 1}
                     </span>
                     <div className="mt-3 font-display text-4xl font-medium text-[#F5EFE6]">
-                      {fact.value}
+                      {fact.odometer ? (
+                        <OdometerNumber
+                          value={fact.odometer.target}
+                          suffix={fact.odometer.suffix}
+                          delay={0.08 * idx}
+                        />
+                      ) : (
+                        fact.value
+                      )}
                     </div>
                   </div>
                 </MaskedReveal>
